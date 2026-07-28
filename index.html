@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>x_TRACEOWNER · bio</title>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Font (Poppins) -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #0c0c0c;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      background-image: radial-gradient(circle at 20% 30%, #1a1a2e 0%, #0a0a0f 90%);
+    }
+
+    /* main card – glassmorphism + neon glow */
+    .bio-card {
+      max-width: 780px;
+      width: 100%;
+      background: rgba(20, 20, 30, 0.75);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 215, 0, 0.25);
+      border-radius: 48px;
+      padding: 2rem 1.8rem;
+      box-shadow: 0 25px 45px rgba(0, 0, 0, 0.8), 0 0 30px rgba(255, 215, 0, 0.2), 0 0 60px rgba(255, 215, 0, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.4s ease;
+      color: #f0f0f0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bio-card:hover {
+      transform: scale(1.01);
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.9), 0 0 40px #f7c948, 0 0 80px #f7c94844;
+    }
+
+    /* subtle animated bg lines */
+    .bio-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at 30% 40%, rgba(255, 215, 0, 0.03) 0%, transparent 60%);
+      z-index: 0;
+      pointer-events: none;
+      animation: slowDrift 20s infinite alternate;
+    }
+
+    @keyframes slowDrift {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      100% { transform: translate(4%, 3%) rotate(3deg); }
+    }
+
+    .bio-card > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* header */
+    .header-icon {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 8px;
+    }
+
+    .header-icon i {
+      font-size: 2.2rem;
+      color: #f7c948;
+      filter: drop-shadow(0 0 12px #f7c94888);
+    }
+
+    /* name + username */
+    .glow-name {
+      font-size: 2.4rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      background: linear-gradient(135deg, #f7d875, #f5b81b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: 0 0 20px #f7c94855;
+      display: inline-block;
+    }
+
+    .username-tag {
+      background: #262636;
+      padding: 6px 18px;
+      border-radius: 60px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #c0c0d0;
+      border: 1px solid #f7c94855;
+      box-shadow: inset 0 0 8px #f7c94822;
+      display: inline-block;
+      backdrop-filter: blur(4px);
+    }
+
+    .username-tag i {
+      color: #f7c948;
+      margin-right: 6px;
+    }
+
+    .divider-line {
+      border: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #f7c948aa, #f7c948, #f7c948aa, transparent);
+      margin: 18px 0 20px 0;
+      opacity: 0.6;
+    }
+
+    /* bio grid */
+    .bio-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 20px;
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 28px;
+      padding: 18px 20px;
+      backdrop-filter: blur(4px);
+      border: 1px solid #ffffff0a;
+      margin: 12px 0 16px 0;
+    }
+
+    .bio-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.95rem;
+      padding: 6px 0;
+      border-bottom: 1px dashed #ffffff0d;
+    }
+
+    .bio-item i {
+      width: 24px;
+      color: #f7c948;
+      font-size: 1.1rem;
+      text-shadow: 0 0 8px #f7c94855;
+    }
+
+    .bio-item span {
+      color: #dddddd;
+      font-weight: 400;
+    }
+
+    .bio-item strong {
+      color: #ffffff;
+      font-weight: 600;
+      margin-right: 4px;
+    }
+
+    .highlight-emoji {
+      filter: drop-shadow(0 0 6px #f7c94877);
+    }
+
+    /* about me block */
+    .about-block {
+      background: rgba(0, 0, 0, 0.35);
+      border-radius: 24px;
+      padding: 16px 18px;
+      margin: 18px 0 14px 0;
+      border-left: 4px solid #f7c948;
+      backdrop-filter: blur(4px);
+    }
+
+    .about-block h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #f7c948;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+
+    .about-tagline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 30px;
+      font-weight: 500;
+      font-size: 1rem;
+      margin-top: 6px;
+      color: #d0d0e0;
+    }
+
+    .about-tagline span i {
+      margin-right: 6px;
+      color: #f7c948;
+    }
+
+    .respect-block {
+      background: #1a1a2a;
+      border-radius: 40px;
+      padding: 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px 30px;
+      margin: 12px 0 14px 0;
+      border: 1px solid #f7c94833;
+      font-weight: 600;
+      color: #ececf5;
+    }
+
+    .respect-block i {
+      color: #f7c948;
+      margin-right: 6px;
+    }
+
+    /* button section – tools */
+    .tools-section {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin: 20px 0 16px 0;
+    }
+
+    .tool-btn {
+      background: #21213a;
+      border: 1px solid #f7c94855;
+      padding: 10px 18px;
+      border-radius: 60px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #f0f0f0;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(4px);
+      background: rgba(30, 30, 50, 0.7);
+      letter-spacing: 0.3px;
+    }
+
+    .tool-btn i {
+      color: #f7c948;
+      font-size: 1.1rem;
+      transition: transform 0.2s;
+    }
+
+    .tool-btn:hover {
+      background: #f7c948;
+      color: #0c0c0c;
+      border-color: #f7c948;
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 10px 25px #f7c94855, 0 0 40px #f7c94833;
+    }
+
+    .tool-btn:hover i {
+      color: #0c0c0c;
+    }
+
+    /* youtube embed */
+    .video-wrapper {
+      border-radius: 28px;
+      overflow: hidden;
+      margin: 22px 0 18px 0;
+      box-shadow: 0 0 30px #f7c94833, 0 8px 30px #00000099;
+      border: 1px solid #f7c94844;
+      transition: 0.3s;
+    }
+
+    .video-wrapper iframe {
+      width: 100%;
+      height: 200px;
+      display: block;
+      border: 0;
+    }
+
+    .video-wrapper:hover {
+      box-shadow: 0 0 50px #f7c94877, 0 8px 30px #000;
+    }
+
+    /* footer */
+    .footer-note {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 20px;
+      border-top: 1px solid #ffffff15;
+      padding-top: 18px;
+      font-size: 0.9rem;
+      color: #b0b0c0;
+    }
+
+    .footer-note i {
+      color: #f7c948;
+      margin: 0 4px;
+    }
+
+    .react-badge {
+      background: #2a2a3e;
+      padding: 6px 20px;
+      border-radius: 60px;
+      font-weight: 600;
+      border: 1px solid #f7c94855;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .react-badge i {
+      color: #ff4d6d;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.25); }
+      100% { transform: scale(1); }
+    }
+
+    .haters-badge {
+      background: #1f1f2e;
+      padding: 4px 18px;
+      border-radius: 60px;
+      border: 1px solid #ff4d6d55;
+      color: #ff7a7a;
+    }
+
+    /* responsive */
+    @media (max-width: 580px) {
+      .bio-card { padding: 1.5rem 1rem; }
+      .glow-name { font-size: 1.8rem; }
+      .bio-grid { grid-template-columns: 1fr; gap: 4px; }
+      .respect-block { gap: 10px; }
+      .tools-section { gap: 8px; }
+      .tool-btn { font-size: 0.8rem; padding: 8px 12px; }
+      .footer-note { flex-direction: column; gap: 12px; align-items: center; }
+    }
+
+    /* small extra glow */
+    .gold-dot {
+      color: #f7c948;
+      text-shadow: 0 0 12px #f7c948;
+    }
+
+    .text-glow {
+      text-shadow: 0 0 12px #f7c94833;
+    }
+  </style>
+</head>
+<body>
+  <div class="bio-card">
+
+    <!-- header icon -->
+    <div class="header-icon">
+      <i class="fas fa-skull"></i>
+    </div>
+
+    <!-- name + user -->
+    <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 8px;">
+      <span class="glow-name"><i class="fas fa-crown" style="font-size: 1.8rem; color: #f7c948; margin-right: 6px;"></i> x_TRACEOWNER</span>
+      <span class="username-tag"><i class="fas fa-at"></i> @x_TRACEOWNER 🍼</span>
+    </div>
+
+    <hr class="divider-line">
+
+    <!-- bio grid -->
+    <div class="bio-grid">
+      <div class="bio-item"><i class="fas fa-birthday-cake"></i> <span><strong>Age</strong> 😂</span></div>
+      <div class="bio-item"><i class="fas fa-map-pin"></i> <span><strong>Country</strong> India 🇮🇳</span></div>
+      <div class="bio-item"><i class="fas fa-place-of-worship"></i> <span><strong>Religion</strong> Hindu</span></div>
+      <div class="bio-item"><i class="fas fa-laptop-code"></i> <span><strong>Study</strong> Coding & Programming</span></div>
+      <div class="bio-item"><i class="fas fa-puzzle-piece"></i> <span><strong>Hobby</strong> Coding • Tech • Telegram</span></div>
+      <div class="bio-item"><i class="fas fa-robot"></i> <span><strong>Developer</strong> Telegram Bots & APIs</span></div>
+      <div class="bio-item"><i class="fas fa-graduation-cap"></i> <span><strong>Status</strong> Always Learning...</span></div>
+      <div class="bio-item"><i class="fas fa-heart-broken"></i> <span><strong>Relation</strong> Nobody 😞</span></div>
+    </div>
+
+    <!-- about me -->
+    <div class="about-block">
+      <h3><i class="fas fa-bolt" style="color: #f7c948;"></i> About Me</h3>
+      <div class="about-tagline">
+        <span><i class="fas fa-rocket"></i> Dream Big</span>
+        <span><i class="fas fa-skull"></i> Fear Nobody</span>
+        <span><i class="fas fa-fire"></i> Work in Silence</span>
+        <span><i class="fas fa-check-circle"></i> Success is the Reply</span>
+      </div>
+    </div>
+
+    <!-- respect block -->
+    <div class="respect-block">
+      <span><i class="fas fa-hand-holding-heart"></i> Respect Everyone</span>
+      <span><i class="fas fa-user-secret"></i> Trust Few</span>
+      <span><i class="fas fa-fist-raised"></i> Never Give Up</span>
+    </div>
+
+    <!-- tools / buttons -->
+    <div class="tools-section">
+      <a href="https://t.me/x_trace_API" target="_blank" class="tool-btn"><i class="fab fa-telegram-plane"></i> Free API</a>
+      <a href="https://t.me/X_Trace_info_bot" target="_blank" class="tool-btn"><i class="fas fa-robot"></i> Osinist BOT</a>
+      <a href="https://t.me/+TcGsqwv6SOUxODA1" target="_blank" class="tool-btn"><i class="fas fa-users"></i> Osinist group 😎</a>
+      <a href="https://t.me/AdarshCemraBot" target="_blank" class="tool-btn"><i class="fas fa-camera-retro"></i> Camera HACK BOT</a>
+    </div>
+
+    <!-- youtube embed (autoplay) -->
+    <div class="video-wrapper">
+      <iframe 
+        src="https://www.youtube.com/embed/hXFTCF2b-tE?autoplay=1&mute=1&loop=1&playlist=hXFTCF2b-tE&controls=0&modestbranding=1&rel=0" 
+        title="TRACK" 
+        allow="autoplay; encrypted-media" 
+        allowfullscreen>
+      </iframe>
+    </div>
+
+    <!-- footer -->
+    <div class="footer-note">
+      <span><i class="fas fa-fire"></i> THANKS FOR VISITING <i class="fas fa-heart" style="color: #ff4d6d;"></i></span>
+      <span class="react-badge"><i class="fas fa-heart"></i> React if you liked my Bio.</span>
+      <span class="haters-badge"><i class="fas fa-ban"></i> Haters Not Allowed 🚫</span>
+    </div>
+
+    <!-- tiny watermark (extra style) -->
+    <div style="text-align: center; margin-top: 16px; font-size: 0.7rem; letter-spacing: 2px; opacity: 0.3; color: #f7c948;">
+      ⚡ x_TRACEOWNER · 2026 ⚡
+    </div>
+  </div>
+</body>
+</html>
